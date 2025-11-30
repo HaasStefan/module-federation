@@ -1,27 +1,30 @@
 {
   "name": "shell",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "app",
-  "sourceRoot": "apps/shell/src",
+  "sourceRoot": "packages/apps/shell/src",
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@nx/angular:webpack-browser",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "dist/apps/shell",
-        "index": "apps/shell/src/index.html",
-        "main": "apps/shell/src/main.ts",
+        "outputPath": "dist/packages/apps/shell",
+        "index": "packages/apps/shell/src/index.html",
+        "main": "packages/apps/shell/src/main.ts",
         "polyfills": ["zone.js"],
-        "tsConfig": "apps/shell/tsconfig.app.json",
+        "tsConfig": "packages/apps/shell/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/shell/public"
+            "input": "packages/apps/shell/public"
           }
         ],
-        "styles": ["apps/shell/src/styles.css"]
+        "styles": ["packages/apps/shell/src/styles.css"],
+        "customWebpackConfig": {
+          "path": "packages/apps/shell/webpack.config.ts"
+        }
       },
       "configurations": {
         "production": {
@@ -37,7 +40,10 @@
               "maximumError": "8kb"
             }
           ],
-          "outputHashing": "all"
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "packages/apps/shell/webpack.prod.config.ts"
+          }
         },
         "development": {
           "buildOptimizer": false,
@@ -52,7 +58,11 @@
     },
     "serve": {
       "continuous": true,
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@nx/angular:module-federation-dev-server",
+      "options": {
+        "port": 4200,
+        "publicHost": "http://localhost:4200"
+      },
       "configurations": {
         "production": {
           "buildTarget": "shell:build:production"
@@ -77,6 +87,7 @@
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "shell:build",
+        "port": 4200,
         "spa": true
       }
     }
