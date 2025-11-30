@@ -8,12 +8,16 @@
   "targets": {
     "build": {
       "executor": "@nx/angular:webpack-browser",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/packages/apps/shell",
         "index": "packages/apps/shell/src/index.html",
         "main": "packages/apps/shell/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": [
+          "zone.js"
+        ],
         "tsConfig": "packages/apps/shell/tsconfig.app.json",
         "assets": [
           {
@@ -21,10 +25,9 @@
             "input": "packages/apps/shell/public"
           }
         ],
-        "styles": ["packages/apps/shell/src/styles.css"],
-        "customWebpackConfig": {
-          "path": "packages/apps/shell/webpack.config.ts"
-        }
+        "styles": [
+          "packages/apps/shell/src/styles.css"
+        ]
       },
       "configurations": {
         "production": {
@@ -40,10 +43,7 @@
               "maximumError": "8kb"
             }
           ],
-          "outputHashing": "all",
-          "customWebpackConfig": {
-            "path": "packages/apps/shell/webpack.prod.config.ts"
-          }
+          "outputHashing": "all"
         },
         "development": {
           "buildOptimizer": false,
@@ -51,7 +51,10 @@
           "vendorChunk": true,
           "extractLicenses": false,
           "sourceMap": true,
-          "namedChunks": true
+          "namedChunks": true,
+          "customWebpackConfig": {
+            "path": "packages/apps/shell/webpack.config.ts"
+          }
         }
       },
       "defaultConfiguration": "production"

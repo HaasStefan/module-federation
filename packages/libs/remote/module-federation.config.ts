@@ -4,6 +4,7 @@ const config: ModuleFederationConfig = {
   name: 'remote',
   exposes: {
     './Routes': 'packages/libs/remote/src/app/remote-entry/entry.routes.ts',
+    './Utils': 'packages/libs/remote/src/app/remote-entry/utils.ts',
   },
 };
 

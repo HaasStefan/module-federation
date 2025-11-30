@@ -1,6 +1,8 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+import { utils } from 'remote/Utils';
+
 @Component({
   selector: 'app-nx-welcome',
   imports: [CommonModule],
@@ -869,4 +871,8 @@ nx g &#64;nx/angular:component ui/src/lib/button</pre>
   styles: [],
   encapsulation: ViewEncapsulation.None,
 })
-export class NxWelcome {}
+export class NxWelcome {
+  constructor() {
+    utils();
+  }
+}

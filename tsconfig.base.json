@@ -17,6 +17,9 @@
     "paths": {
       "remote/Routes": [
         "packages/libs/remote/src/app/remote-entry/entry.routes.ts"
+      ],
+      "remote/Utils": [
+        "packages/libs/remote/src/app/remote-entry/utils-proxy.ts"
       ]
     }
   },
