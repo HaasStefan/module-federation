@@ -4,6 +4,12 @@ import { Route } from '@angular/router';
 export const appRoutes: Route[] = [
   {
     path: '',
-    component: NxWelcome,
+    pathMatch: 'full',
+    redirectTo: 'remote',
   },
+  {
+    path: 'remote',
+    loadChildren: () =>
+      import('remote/Routes').then((m) => m.remoteRoutes),
+  }
 ];
